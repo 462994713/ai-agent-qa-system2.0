@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h1 class="text-center mb-4">
+            <i class="fas fa-brain me-3"></i>AI课程问答助手
+        </h1>
+        
+        <!-- 聊天界面 -->
+        <div id="chatContainer" class="chat-container mb-3">
+            <div class="welcome-info">
+                <i class="fas fa-robot"></i>
+                <h4>欢迎使用AI课程问答系统！</h4>
+                <p>我是你的AI助手，可以回答关于以下主题的问题：</p>
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <i class="fas fa-cog text-primary"></i>
+                        <small class="d-block">AI Agent基础</small>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-comments text-primary"></i>
+                        <small class="d-block">对话系统设计</small>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-chart-line text-primary"></i>
+                        <small class="d-block">强化学习应用</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 输入框 -->
+        <div class="input-group mb-3">
+            <input type="text" id="questionInput" class="form-control" placeholder="🤖 请输入你的问题，我来为你解答..." onkeypress="handleKeyPress(event)">
+            <button class="btn btn-primary" onclick="askQuestion()">
+                <i class="fas fa-paper-plane me-2"></i>发送
+            </button>
+        </div>
+        
+        <!-- 快速问题按钮 -->
+        <div class="mt-4">
+            <h6 class="mb-3">
+                <i class="fas fa-lightning-bolt me-2 text-warning"></i>快速问题：
+            </h6>
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-secondary btn-sm" onclick="askQuickQuestion('什么是AI Agent？')">
+                    <i class="fas fa-robot me-1"></i>什么是AI Agent？
+                </button>
+                <button class="btn btn-outline-secondary btn-sm" onclick="askQuickQuestion('如何设计对话式Agent？')">
+                    <i class="fas fa-comments me-1"></i>如何设计对话式Agent？
+                </button>
+                <button class="btn btn-outline-secondary btn-sm" onclick="askQuickQuestion('强化学习的应用有哪些？')">
+                    <i class="fas fa-chart-line me-1"></i>强化学习应用
+                </button>
+                <button class="btn btn-outline-secondary btn-sm" onclick="askQuickQuestion('多智能体系统是什么？')">
+                    <i class="fas fa-users me-1"></i>多智能体系统
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+        askQuestion();
+    }
+}
+
+function askQuickQuestion(question) {
+    document.getElementById('questionInput').value = question;
+    askQuestion();
+}
+
+function askQuestion() {
+    const input = document.getElementById('questionInput');
+    const question = input.value.trim();
+    
+    if (!question) {
+        // 添加震动效果
+        input.style.animation = 'shake 0.5s';
+        setTimeout(() => input.style.animation = '', 500);
+        return;
+    }
+    
+    // 显示问题
+    addMessage(question, 'question');
+    
+    // 显示加载状态
+    const loadingId = addMessage(`🤔 正在思考：${question}`, 'loading');
+    
+    // 清空输入框
+    input.value = '';
+    
+    // 发送请求
+    fetch('/ask', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({question: question})
+    })
+    .then(response => response.json())
+    .then(data => {
+        // 移除加载状态
+        document.getElementById(loadingId).remove();
+        
+        if (data.success) {
+            addMessage(data.answer, 'answer');
+        } else {
+            addMessage('❌ 抱歉，出现了错误：' + data.message, 'answer');
+        }
+    })
+    .catch(error => {
+        // 移除加载状态
+        document.getElementById(loadingId).remove();
+        addMessage('🌐 网络错误，请稍后重试', 'answer');
+        console.error('Error:', error);
+    });
+}
+
+function addMessage(text, type) {
+    const container = document.getElementById('chatContainer');
+    const messageDiv = document.createElement('div');
+    const messageId = 'msg_' + Date.now();
+    messageDiv.id = messageId;
+    messageDiv.className = type;
+    
+    // 添加图标
+    if (type === 'question') {
+        messageDiv.innerHTML = `<i class="fas fa-user me-2"></i>${text}`;
+    } else if (type === 'answer') {
+        messageDiv.innerHTML = `<i class="fas fa-robot me-2"></i>${text}`;
+    } else {
+        messageDiv.textContent = text;
+    }
+    
+    container.appendChild(messageDiv);
+    container.scrollTop = container.scrollHeight;
+    
+    return messageId;
+}
+
+// 添加震动动画
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+`;
+document.head.appendChild(style);
+</script>
+{% endblock %}

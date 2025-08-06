@@ -1,0 +1,92 @@
+[
+    {
+        "id": 1,
+        "title": "AI Agent基础概念",
+        "content": "AI Agent是指能够自主感知环境、做出决策并执行动作的智能实体。它可以是软件程序、机器人或其他形式的智能系统。AI Agent通常具有自主性、反应性、社会性和前瞻性等特征。根据功能不同，可分为简单反射Agent、基于模型的反射Agent、基于目标的Agent和基于效用的Agent等类型。",
+        "link": "/course/chapter1/section1"
+    },
+    {
+        "id": 2,
+        "title": "对话式Agent设计",
+        "content": "对话式Agent是一种能够与人类进行自然语言交互的AI系统。设计对话式Agent需要考虑自然语言理解、对话管理、自然语言生成等核心模块。常见的实现方式包括基于规则的方法、基于检索的方法和基于生成的方法。近年来，基于大型语言模型（如GPT系列）的对话Agent在流畅度和理解能力上有了显著提升。",
+        "link": "/course/chapter3/section2"
+    },
+    {
+        "id": 3,
+        "title": "强化学习与Agent",
+        "content": "强化学习是训练AI Agent的重要方法，通过试错学习来最大化累积奖励。在强化学习框架中，Agent与环境不断交互，通过观察状态、执行动作、获得奖励来学习最优策略。Q-Learning、SARSA和深度强化学习（如DQN）是常用的算法。强化学习在游戏AI、机器人控制等领域有广泛应用。",
+        "link": "/course/chapter5/section1"
+    },
+    {
+        "id": 4,
+        "title": "多Agent系统",
+        "content": "多Agent系统（MAS）是由多个自主Agent组成的分布式系统，每个Agent都有自己的目标和行为。Agent之间可以通过通信、协作或竞争来完成复杂任务。多Agent系统的关键技术包括Agent间通信协议、协调机制、任务分配和冲突解决。在智能交通、分布式计算、电子商务等领域有重要应用。",
+        "link": "/course/chapter6/section1"
+    },
+    {
+        "id": 5,
+        "title": "Agent架构设计",
+        "content": "Agent架构定义了Agent的内部结构和组件。常见的架构包括：分层架构（将功能分为不同层次）、黑板架构（多个知识源共享黑板）、BDI架构（信念-愿望-意图模型）和混合架构。选择合适的架构对Agent的性能和可扩展性至关重要。现代Agent通常采用模块化设计，便于维护和升级。",
+        "link": "/course/chapter2/section1"
+    },
+    {
+        "id": 6,
+        "title": "知识表示与推理",
+        "content": "Agent需要有效地表示和处理知识。常用的知识表示方法包括：逻辑表示（一阶逻辑、描述逻辑）、语义网络、框架表示、本体论和知识图谱。推理机制包括演绎推理、归纳推理、类比推理和不确定性推理。现代Agent越来越多地使用向量化表示和神经网络进行知识处理。",
+        "link": "/course/chapter4/section1"
+    },
+    {
+        "id": 7,
+        "title": "Agent学习能力",
+        "content": "学习是Agent适应环境变化的重要能力。Agent的学习方式包括：监督学习（从标注数据学习）、无监督学习（发现数据模式）、强化学习（通过奖励信号学习）和迁移学习（利用已有知识学习新任务）。在线学习和增量学习使Agent能够在运行过程中持续改进性能。",
+        "link": "/course/chapter5/section2"
+    },
+    {
+        "id": 8,
+        "title": "Agent通信与协作",
+        "content": "Agent间的有效通信是多Agent系统成功的关键。通信内容包括信息共享、任务协调、资源分配等。常用的通信协议有KQML、FIPA-ACL等。协作机制包括合同网协议、拍卖机制、联盟形成等。Agent需要处理通信延迟、信息不完整、欺骗等现实问题。",
+        "link": "/course/chapter6/section2"
+    },
+    {
+        "id": 9,
+        "title": "Agent安全与信任",
+        "content": "在开放环境中，Agent面临各种安全威胁，包括恶意Agent攻击、信息泄露、身份伪造等。安全机制包括身份认证、访问控制、加密通信、数字签名等。信任模型帮助Agent评估其他Agent的可信度，包括直接信任、推荐信任和声誉系统。隐私保护也是Agent系统的重要考虑因素。",
+        "link": "/course/chapter7/section1"
+    },
+    {
+        "id": 10,
+        "title": "Agent开发工具与平台",
+        "content": "开发Agent系统需要合适的工具和平台支持。流行的Agent开发框架包括JADE、SPADE、Mesa等。这些平台提供Agent生命周期管理、通信服务、目录服务等基础功能。云端Agent平台如Microsoft Bot Framework、Dialogflow等简化了对话Agent的开发。选择合适的开发工具能显著提高开发效率。",
+        "link": "/course/chapter8/section1"
+    },
+    {
+        "id": 11,
+        "title": "Agent性能评估",
+        "content": "评估Agent性能需要多维度指标。功能性指标包括任务完成率、准确性、响应时间等。非功能性指标包括可扩展性、鲁棒性、资源消耗等。对话Agent还需要评估自然度、连贯性、用户满意度。评估方法包括仿真测试、A/B测试、用户研究等。持续监控和评估有助于Agent系统的优化改进。",
+        "link": "/course/chapter9/section1"
+    },
+    {
+        "id": 12,
+        "title": "Agent应用领域",
+        "content": "AI Agent在众多领域有广泛应用。智能客服Agent提供24/7客户支持；推荐Agent根据用户偏好推荐内容；交易Agent自动执行金融交易；游戏Agent作为NPC提供智能对手；教育Agent提供个性化学习辅导；医疗Agent辅助诊断和治疗。随着技术发展，Agent应用场景不断扩展。",
+        "link": "/course/chapter10/section1"
+    },
+    {
+        "id": 13,
+        "title": "大语言模型Agent",
+        "content": "基于大语言模型（LLM）的Agent是当前热门方向。LLM Agent具有强大的语言理解和生成能力，能够处理复杂的自然语言任务。关键技术包括提示工程、思维链推理、工具使用、记忆机制等。LLM Agent可以通过API调用外部工具，执行代码，访问数据库等，大大扩展了Agent的能力边界。",
+        "link": "/course/chapter11/section1"
+    },
+    {
+        "id": 14,
+        "title": "Agent伦理与社会影响",
+        "content": "AI Agent的广泛应用带来了伦理和社会问题。主要关注点包括：算法偏见、决策透明度、责任归属、就业影响、隐私保护等。需要建立Agent行为准则，确保Agent行为符合人类价值观。可解释AI技术帮助理解Agent决策过程。监管框架和标准正在逐步建立，以确保Agent技术的负责任发展。",
+        "link": "/course/chapter12/section1"
+    },
+    {
+        "id": 15,
+        "title": "Agent未来发展趋势",
+        "content": "AI Agent技术正朝着更智能、更自主的方向发展。未来趋势包括：通用人工智能Agent、具身智能Agent、自我进化Agent、量子Agent等。跨模态Agent能够处理文本、图像、音频等多种数据类型。边缘Agent将智能推向设备端。人机协作将更加紧密，Agent成为人类的智能助手和合作伙伴。",
+        "link": "/course/chapter13/section1"
+    }
+]
